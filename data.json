@@ -29,7 +29,7 @@
   ],
   "inboxHidden": [],
   "dailyMode": "core",
-  "folderLayout": "flat",
+  "folderLayout": "yearMonth",
   "monthFolderFormat": "YYYY年MM月",
   "dailyFormat": "YYYY-MM-DD",
   "dailyTemplate": "",
