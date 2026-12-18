@@ -12,7 +12,7 @@
   "monthlySummaryHeading": "## 月度总结",
   "scheduleHeading": "## 日程",
   "spanPrefix": "期间/",
-  "version": 12,
+  "version": 13,
   "tourSeen": 1,
   "language": "auto",
   "showLunar": false,
@@ -84,5 +84,8 @@
   "inkBold": false,
   "numberFont": "",
   "overdueSince": "2026-12-12",
-  "icsCalendarName": "工作"
+  "icsCalendarName": "工作",
+  "scheduleStyle": "highlighter",
+  "scheduleNoteFolder": "",
+  "scheduleNoteTemplate": ""
 }
