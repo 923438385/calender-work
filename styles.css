@@ -1184,11 +1184,7 @@ body.planner-fold .lp-page.is-right::after, body.planner-fold .lp-page.is-left::
 /* 本周已过去的日子退后一档，指上去恢复；今天和以后成为主角（照 Notion Calendar）。
    栏头、全天条整体变淡；时间轴上的块不整块变透明（那样会透出整点线、节律线）：块的分类色换成中性灰（--lp-pc），
    三套块样式都按自己的比例把灰调进纸面色，底照旧不透明；里面的字、圆点、图标去饱和、降对比。指上去或选中恢复分类色 */
-.lp-tl2-day.is-past :is(.lp-tl2-head, .lp-tl2-chip, .lp-pj-deadline) { opacity: .65; transition: opacity .15s ease; }
-.lp-tl2-day.is-past:not(:hover) .lp-tl2-b:not(.is-picked, .is-resizing) { --lp-pc: var(--text-muted); --hl-k: .5; }
-.lp-tl2-day.is-past .lp-tl2-b > :is(.lp-tl2-in, input) { filter: grayscale(1) opacity(.75); }
-.lp-tl2-day.is-past:hover :is(.lp-tl2-head, .lp-tl2-chip, .lp-pj-deadline) { opacity: 1; }
-.lp-tl2-day.is-past:hover .lp-tl2-b > :is(.lp-tl2-in, input), .lp-tl2-day.is-past .lp-tl2-b:is(.is-picked, .is-resizing) > :is(.lp-tl2-in, input) { filter: none; }
+/* Historical category/project colors preserved on past days */
 
 /* ---------- 五年视图二版（11-27 用户发的 Analogue Keeper 五年日记内页）----------
    一页两天；栏头月份、日期加粗，下面一道线；五段等高，段首细线、年份小字加粗、星期小字；字写在段里，没有框 */
@@ -4434,6 +4430,28 @@ body .lp-sub-pop input.lp-sub-pop-in { width: 16em; height: auto; padding: var(-
 .lp-sched.has-note:hover .t,
 .lp-tl2-b.has-note:hover .t {
   text-decoration: underline solid var(--lp-pc, var(--lp-ink-1));
+}
+
+/* Unified Week Timeline: remove ugly center fold spine/gap & duplicate Friday scale */
+.lp-spread.lp-tl2 .lp-page,
+.lp-spread.lp-tl2 .lp-page.is-right { padding: 0; }
+.lp-spread.lp-tl2 .lp-page.is-left::after,
+.lp-spread.lp-tl2 .lp-page.is-right::before,
+.lp-spread.lp-tl2 .lp-page.is-right::after { display: none; }
+.lp-spread.lp-tl2 .lp-page.is-left .lp-tl2-page { margin-right: var(--lp-sp-4); }
+.lp-spread.lp-tl2 .lp-page.is-right .lp-tl2-day.has-scale .lp-tl2-hour { left: calc(var(--lp-sp-4) / -2); }
+.lp-spread.lp-tl2 .lp-page.is-right .lp-tl2-day.has-scale .lp-tl2-hour span { display: none; }
+.lp-spread.lp-tl2 .lp-page.is-right .lp-tl2-day.has-scale .lp-tl2-body::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--lp-sp-4) / -2);
+  border-left: var(--border-width) solid var(--lp-tl-col); pointer-events: none;
+}
+.lp-spread.lp-tl2 .lp-page.is-right .lp-tl2-day.has-scale > .lp-tl2-allday {
+  margin-left: calc(var(--lp-sp-4) / -2); padding-left: calc(var(--lp-sp-4) / 2);
+}
+.lp-spread.lp-tl2 .lp-page.is-right .lp-tl2-day.has-scale .lp-tl2-ghost { left: .2em; }
+.lp-spread.lp-tl2 .lp-page.is-left .lp-tl2-day.is-last .lp-tl2-hour { right: calc(var(--lp-sp-4) / -2); }
+.lp-spread.lp-tl2 .lp-page.is-left .lp-tl2-day.is-last > .lp-tl2-allday {
+  margin-right: calc(var(--lp-sp-4) / -2); padding-right: calc(var(--lp-sp-4) / 2);
 }
 
 /* Top nav centering & hide leftmost back icon */
