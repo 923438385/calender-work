@@ -87,5 +87,7 @@
   "icsCalendarName": "工作",
   "scheduleStyle": "highlighter",
   "scheduleNoteFolder": "",
-  "scheduleNoteTemplate": ""
+  "scheduleNoteTemplate": "",
+  "timelineStartHour": 8,
+  "timelineEndHour": 22
 }
